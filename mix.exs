@@ -11,7 +11,7 @@ defmodule NervesBootstrap.MixProject do
     [
       app: :nerves_bootstrap,
       version: @version,
-      elixir: "~> 1.15",
+      elixir: "~> 1.17",
       elixirc_paths: ["lib", "compat"],
       aliases: aliases(),
       docs: docs(),

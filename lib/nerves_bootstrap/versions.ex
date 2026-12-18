@@ -9,7 +9,7 @@ defmodule NervesBootstrap.Versions do
   @bootstrap_vsn Mix.Project.config()[:version]
 
   @spec elixir_req() :: String.t()
-  def elixir_req(), do: "~> 1.15"
+  def elixir_req(), do: "~> 1.17"
 
   @spec bootstrap_vsn() :: String.t()
   def bootstrap_vsn(), do: @bootstrap_vsn
