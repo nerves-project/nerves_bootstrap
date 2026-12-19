@@ -5,6 +5,23 @@
 
 # Changelog
 
+## 1.18.0 - 2026-12-19
+
+This release drops support for unsupported Erlang and Elixir versions. We're no
+longer testing them on CI or in our projects due to security vulnerabilities.
+This doesn't mean that `nerves_bootstrap` won't work with those versions, but
+we're no longer checking it.
+
+If you can't upgrade, specify the archive version when installing:
+
+```
+mix archive.install hex nerves_bootstrap 1.17.4
+```
+
+* Changes
+  * Update dependency requirements in newly generated projects to pull in the
+    latest versions of Nerves libraries.
+
 ## 1.17.4 - 2026-11-04
 
 * Changes
