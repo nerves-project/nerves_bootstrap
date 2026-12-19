@@ -30,21 +30,21 @@ defmodule Mix.Tasks.Nerves.NewTest do
 
       assert_file("#{@app_name}/mix.exs", fn file ->
         assert file =~ "@app :#{@app_name}"
-        assert file =~ "{:nerves_system_rpi, \"~> 2.0\", runtime: false, targets: :rpi"
-        assert file =~ "{:nerves_system_rpi0, \"~> 2.0\", runtime: false, targets: :rpi0"
-        assert file =~ "{:nerves_system_rpi0_2, \"~> 2.0\", runtime: false, targets: :rpi0_2"
-        assert file =~ "{:nerves_system_rpi2, \"~> 2.0\", runtime: false, targets: :rpi2"
-        assert file =~ "{:nerves_system_rpi3, \"~> 2.0\", runtime: false, targets: :rpi3"
-        assert file =~ "{:nerves_system_rpi4, \"~> 2.0\", runtime: false, targets: :rpi4"
-        assert file =~ "{:nerves_system_rpi5, \"~> 2.0\", runtime: false, targets: :rpi5"
-        assert file =~ "{:nerves_system_bbb, \"~> 2.19\", runtime: false, targets: :bbb"
-        assert file =~ "{:nerves_system_x86_64, \"~> 1.24\", runtime: false, targets: :x86_64"
+        assert file =~ "{:nerves_system_rpi, \"~> 2.2\", runtime: false, targets: :rpi"
+        assert file =~ "{:nerves_system_rpi0, \"~> 2.2\", runtime: false, targets: :rpi0"
+        assert file =~ "{:nerves_system_rpi0_2, \"~> 2.2\", runtime: false, targets: :rpi0_2"
+        assert file =~ "{:nerves_system_rpi2, \"~> 2.2\", runtime: false, targets: :rpi2"
+        assert file =~ "{:nerves_system_rpi3, \"~> 2.2\", runtime: false, targets: :rpi3"
+        assert file =~ "{:nerves_system_rpi4, \"~> 2.2\", runtime: false, targets: :rpi4"
+        assert file =~ "{:nerves_system_rpi5, \"~> 2.2\", runtime: false, targets: :rpi5"
+        assert file =~ "{:nerves_system_bbb, \"~> 2.31\", runtime: false, targets: :bbb"
+        assert file =~ "{:nerves_system_x86_64, \"~> 1.35\", runtime: false, targets: :x86_64"
 
         assert file =~
-                 "{:nerves_system_mangopi_mq_pro, \"~> 0.6\", runtime: false, targets: :mangopi_mq_pro"
+                 "{:nerves_system_mangopi_mq_pro, \"~> 0.18\", runtime: false, targets: :mangopi_mq_pro"
 
         assert file =~
-                 "{:nerves_system_qemu_aarch64, \"~> 0.1\", runtime: false, targets: :qemu_aarch64"
+                 "{:nerves_system_qemu_aarch64, \"~> 0.5\", runtime: false, targets: :qemu_aarch64"
       end)
     end)
   end
@@ -54,7 +54,7 @@ defmodule Mix.Tasks.Nerves.NewTest do
       Mix.Tasks.Nerves.New.run(["--prerelease", @app_name])
 
       assert_file("#{@app_name}/mix.exs", fn file ->
-        assert file =~ ~s({:nerves, "~> 2.0.0-pre.3", runtime: false})
+        assert file =~ ~s({:nerves, "~> 2.0.0-pre.14", runtime: false})
         assert file =~ ~s({:logger_backends, "~> 1.0"})
       end)
     end)
@@ -68,8 +68,8 @@ defmodule Mix.Tasks.Nerves.NewTest do
 
       assert_file("#{@app_name}/mix.exs", fn file ->
         assert file =~ "@app :#{@app_name}"
-        assert file =~ "{:nerves_system_rpi, \"~> 2.0\", runtime: false, targets: :rpi"
-        refute file =~ "{:nerves_system_rpi0, \"~> 2.0\", runtime: false, targets: :rpi0"
+        assert file =~ "{:nerves_system_rpi, \"~> 2.2\", runtime: false, targets: :rpi"
+        refute file =~ "{:nerves_system_rpi0, \"~> 2.2\", runtime: false, targets: :rpi0"
       end)
     end)
   end
@@ -82,9 +82,9 @@ defmodule Mix.Tasks.Nerves.NewTest do
 
       assert_file("#{@app_name}/mix.exs", fn file ->
         assert file =~ "@app :#{@app_name}"
-        assert file =~ "{:nerves_system_rpi, \"~> 2.0\", runtime: false, targets: :rpi"
-        assert file =~ "{:nerves_system_rpi3, \"~> 2.0\", runtime: false, targets: :rpi3"
-        refute file =~ "{:nerves_system_rpi0, \"~> 2.0\", runtime: false, targets: :rpi0"
+        assert file =~ "{:nerves_system_rpi, \"~> 2.2\", runtime: false, targets: :rpi"
+        assert file =~ "{:nerves_system_rpi3, \"~> 2.2\", runtime: false, targets: :rpi3"
+        refute file =~ "{:nerves_system_rpi0, \"~> 2.2\", runtime: false, targets: :rpi0"
       end)
     end)
   end
